@@ -7,7 +7,38 @@ import MusicPlayer from './components/MusicPlayer';
 import FallingRoses from './components/FallingRoses';
 import CountdownTimer from './components/CountdownTimer';
 
-import redBow from './assets/red_bow.png';
+const BowSVG = ({ className }) => (
+  <svg 
+    xmlns="http://www.w3.org/2000/svg" 
+    viewBox="0 0 100 100" 
+    className={className}
+    style={{ filter: 'drop-shadow(0px 2px 4px rgba(200, 16, 46, 0.15))' }}
+  >
+    {/* Left Loop */}
+    <path 
+      d="M 50,50 C 35,40 10,25 12,45 C 14,60 35,58 50,50 Z" 
+      fill="#C8102E" 
+    />
+    {/* Right Loop */}
+    <path 
+      d="M 50,50 C 65,40 90,25 88,45 C 86,60 65,58 50,50 Z" 
+      fill="#C8102E" 
+    />
+    {/* Left Tail */}
+    <path 
+      d="M 45,52 Q 30,75 35,92 L 42,92 Q 40,77 50,55 Z" 
+      fill="#C8102E" 
+    />
+    {/* Right Tail */}
+    <path 
+      d="M 55,52 Q 70,75 65,92 L 58,92 Q 60,77 50,55 Z" 
+      fill="#C8102E" 
+    />
+    {/* Center Knot */}
+    <circle cx="50" cy="50" r="6" fill="#C8102E" />
+    <circle cx="50" cy="50" r="4" fill="#A4161A" />
+  </svg>
+);
 
 function App() {
   const [showSurprise, setShowSurprise] = useState(false);
@@ -15,7 +46,7 @@ function App() {
 
   const handleSurpriseClick = () => {
     setShowSurprise(true);
-    
+
     // Play multiple massive celebratory confetti bursts
     const count = 200;
     const defaults = {
@@ -38,7 +69,7 @@ function App() {
 
   return (
     <div className="relative min-h-screen bg-[#F7F4EB] text-princess-forest overflow-x-hidden selection:bg-princess-red selection:text-white pb-20">
-      
+
       {/* Animated Falling Red Bows, Hearts and Shrek-green Sparkles */}
       <FallingRoses />
 
@@ -47,24 +78,9 @@ function App() {
 
       {/* Gorgeous Cohesive Beige & Red Header */}
       <header className="relative py-20 px-6 text-center max-w-4xl mx-auto z-20 flex flex-col items-center">
-        
-        {/* Shimmering Bow Placement (Instead of Crown) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.5, y: -40 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1.2, type: 'spring' }}
-          className="relative mb-6"
-        >
-          <div className="absolute -inset-4 bg-princess-red/10 rounded-full blur-xl animate-pulse-glow" />
-          <img 
-            src={redBow} 
-            alt="Princess Red Bow" 
-            className="w-28 h-28 md:w-36 md:h-36 object-contain drop-shadow-[0_8px_16px_rgba(200,16,46,0.25)] animate-float-medium"
-          />
-        </motion.div>
 
         {/* Title text */}
-        <motion.h1 
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
@@ -80,7 +96,7 @@ function App() {
           transition={{ delay: 0.6, duration: 1 }}
           className="font-serif text-xs md:text-sm tracking-[0.25em] text-princess-emerald font-bold uppercase mt-4 mb-2 drop-shadow-sm"
         >
-          ✨ Princess Birthday Celebration ✨
+
         </motion.p>
 
         {/* Main invitation details */}
@@ -90,7 +106,7 @@ function App() {
           transition={{ delay: 0.8, duration: 1 }}
           className="font-sans text-sm md:text-lg text-gray-700 max-w-xl mx-auto leading-relaxed mt-6 mb-8 font-medium"
         >
-          you are officially invited to celebrate your magical 22nd birthday.<br/>
+          you are officially invited to celebrate your magical 22nd birthday.<br />
           <span className="text-princess-red font-cursive text-2xl md:text-3xl block mt-2">A magical evening made especially for Verona.</span>
         </motion.p>
 
@@ -115,8 +131,8 @@ function App() {
           className="bg-white/70 backdrop-blur-md rounded-3xl p-8 md:p-10 border-2 border-princess-gold shadow-xl relative overflow-hidden"
         >
           {/* Top Decorative bows at card corner */}
-          <img src={redBow} alt="Red Bow Corner" className="absolute -top-3 -right-3 w-12 h-12 object-contain rotate-12" />
-          <img src={redBow} alt="Red Bow Corner" className="absolute -top-3 -left-3 w-12 h-12 object-contain -rotate-12" />
+          <BowSVG className="absolute top-2 right-2 w-10 h-10 rotate-12 z-20" />
+          <BowSVG className="absolute top-2 left-2 w-10 h-10 -rotate-12 z-20" />
 
           <h3 className="font-serif text-2xl md:text-3xl text-princess-red text-center border-b border-princess-gold/30 pb-4 mb-6 tracking-wide font-bold">
             The Celebration Details
@@ -180,11 +196,11 @@ function App() {
       {/* Simplified Surprise Click Area */}
       <section className="relative mt-16 px-6 text-center z-20 max-w-md mx-auto">
         <h2 className="font-cursive text-5xl text-princess-red mb-4 drop-shadow-sm">
-          A Magical Surprise ✨
+
         </h2>
-        
+
         <p className="font-sans text-xs text-gray-600 mb-6 max-w-xs mx-auto leading-relaxed">
-          Click below to trigger the magical princess celebration details and sparkles!
+          Click below!
         </p>
 
         {/* Glowing Surprise Button */}
@@ -217,7 +233,7 @@ function App() {
               onClick={(e) => e.stopPropagation()}
               className="max-w-md w-full bg-[#FFFDF9] text-princess-forest border-4 border-princess-gold rounded-3xl p-6 md:p-8 relative shadow-2xl"
             >
-              <button 
+              <button
                 onClick={() => setShowMapModal(false)}
                 className="absolute top-4 right-4 text-2xl text-gray-400 hover:text-princess-red cursor-pointer font-sans"
               >
@@ -230,12 +246,12 @@ function App() {
 
               <div className="font-sans text-sm text-gray-700 space-y-4">
                 <p className="leading-relaxed">
-                  We will gather at the beautiful <strong>Al Azhar Park</strong>. Picked with love to watch the sunset over the Cairo skyline together and capture iconic group pictures!
+                  We will gather at  <strong>Al Azhar Park</strong>. and capture iconic pictures!
                 </p>
-                
+
                 <div className="bg-princess-lightrose border border-princess-rose/20 rounded-xl p-4">
                   <p className="font-bold text-princess-red">📍 Meeting Point Details</p>
-                  <p className="text-xs text-gray-600 mt-1">Main entrance/sunset viewdecks. Meet up at 4:00 PM for the golden hour photos.</p>
+                  <p className="text-xs text-gray-600 mt-1"> Meet up at 4:00 PM for the golden hour photos.</p>
                 </div>
 
                 <p className="text-xs text-gray-500 italic">
@@ -247,7 +263,7 @@ function App() {
                 onClick={() => setShowMapModal(false)}
                 className="w-full mt-6 py-3 bg-princess-red text-white rounded-xl font-bold uppercase tracking-wider text-xs hover:bg-princess-rose cursor-pointer transition-colors shadow-lg"
               >
-                Got it, Princess! ✨
+                Got it ✨
               </button>
             </motion.div>
           </motion.div>
@@ -272,8 +288,8 @@ function App() {
               className="max-w-md w-full bg-gradient-to-b from-[#FFFDF9] to-[#FFFBF0] text-princess-forest border-4 border-princess-gold rounded-3xl p-8 text-center relative shadow-2xl"
             >
               {/* Bow ornaments on modal */}
-              <img src={redBow} alt="Red Bow Corner" className="absolute -top-3 -right-3 w-10 h-10 object-contain rotate-12" />
-              <img src={redBow} alt="Red Bow Corner" className="absolute -top-3 -left-3 w-10 h-10 object-contain -rotate-12" />
+              <BowSVG className="absolute top-2 right-2 w-8 h-8 rotate-12 z-20" />
+              <BowSVG className="absolute top-2 left-2 w-8 h-8 -rotate-12 z-20" />
 
               <div className="absolute top-4 right-4 text-2xl text-gray-400 hover:text-princess-red cursor-pointer font-sans" onClick={() => setShowSurprise(false)}>
                 ×
@@ -286,7 +302,7 @@ function App() {
               </h3>
 
               <p className="font-sans text-base text-gray-700 leading-relaxed font-semibold mb-6">
-                “To the most iconic, beautiful best friend ever! May your 22nd year be filled with green forest sparkles, gorgeous red bows, fairytale endings, and endless magic! 👑✨❤️”
+                “Love you endlessly, and we can’t wait to celebrate you❤️”
               </p>
 
               <div className="flex justify-center gap-2 text-2xl mb-6">
@@ -307,14 +323,14 @@ function App() {
       {/* Elegant Glowing Princess Footer */}
       <footer className="relative mt-20 py-16 px-6 text-center border-t border-princess-gold/20 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(200,16,46,0.05),transparent_60%)] pointer-events-none" />
-        
+
         <div className="max-w-md mx-auto relative z-20 flex flex-col items-center gap-2">
           <span className="text-xl text-princess-gold">🎀 👑 🎀</span>
           <h4 className="font-cursive text-4xl text-princess-red drop-shadow-md select-none animate-pulse-glow">
-            See You There Princess 👑
+            See You There Dear 👑
           </h4>
           <p className="font-sans text-[9px] text-gray-500 tracking-[0.2em] uppercase font-bold mt-2">
-            Verona Turns 22 • Monday, May 25, 2026
+            Verona Turns 22 •  May 27, 2026
           </p>
         </div>
       </footer>
