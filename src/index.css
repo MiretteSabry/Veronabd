@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-cursive: "Great Vibes", cursive;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Montserrat", sans-serif;
+
+  --color-princess-red: #C8102E;
+  --color-princess-rose: #FF4D6D;
+  --color-princess-lightrose: #FFF0F3;
+  --color-princess-cream: #FFFDF9;
+  --color-princess-gold: #D4AF37;
+  --color-princess-goldlight: #F3E5AB;
+  --color-princess-emerald: #13854E;
+  --color-princess-forest: #183A26;
+  --color-princess-mint: #D8F3DC;
+
+  --animate-fade-in: fadeIn 1s ease-out forwards;
+  --animate-slide-up: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-float-slow: floatSlow 8s ease-in-out infinite;
+  --animate-float-medium: floatMedium 5s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 2.5s ease-in-out infinite;
+  --animate-spin-slow: spinSlow 20s linear infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(6deg); }
+  }
+  @keyframes floatMedium {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(-4deg); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.7; filter: drop-shadow(0 0 5px rgba(200, 16, 46, 0.5)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 20px rgba(200, 16, 46, 0.9)); }
+  }
+  @keyframes spinSlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+}
+
+@utility text-shadow-glow {
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+}
+
+@utility text-shadow-red {
+  text-shadow: 0 0 20px rgba(200, 16, 46, 0.8);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #000;
+  }
+  
+  body {
+    font-family: 'Montserrat', sans-serif;
+    color: #FFFDF9;
+    background-color: #000;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom elegant scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050b07; /* Dark emerald-forest black */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37; /* Shimmering gold scroll thumb */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C8102E; /* Red on hover */
+}
