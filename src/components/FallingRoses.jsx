@@ -11,9 +11,9 @@ const FallingRoses = () => {
     let animationFrameId;
     let particles = [];
     const colors = {
-      rose: ['#FF4D6D', '#C8102E', '#FF758F', '#A4161A'],
-      sparkle: ['#D8F3DC', '#95D5B2', '#52B788', '#F3E5AB'],
-      heart: ['#FF85A1', '#FFB3C1', '#C8102E']
+      bow: ['#C8102E', '#D91A2A', '#A4161A', '#FF4D6D'],
+      sparkle: ['#13854E', '#52B788', '#95D5B2', '#D4AF37', '#FFFDF9'],
+      heart: ['#FF4D6D', '#C8102E', '#FF758F']
     };
 
     const handleResize = () => {
@@ -26,24 +26,23 @@ const FallingRoses = () => {
 
     class Particle {
       constructor(type) {
-        this.type = type; // 'rose', 'sparkle', 'heart'
+        this.type = type; // 'bow', 'sparkle', 'heart'
         this.reset(true);
       }
 
       reset(init = false) {
         this.x = Math.random() * canvas.width;
-        this.y = init ? Math.random() * canvas.height : -20;
-        this.size = Math.random() * (this.type === 'sparkle' ? 4 : 12) + (this.type === 'sparkle' ? 2 : 6);
-        this.speedY = Math.random() * 1.2 + 0.6;
-        this.speedX = Math.random() * 0.6 - 0.3;
+        this.y = init ? Math.random() * canvas.height : -30;
+        this.size = Math.random() * (this.type === 'sparkle' ? 4 : 12) + (this.type === 'sparkle' ? 2 : 8);
+        this.speedY = Math.random() * 0.8 + 0.4;
+        this.speedX = Math.random() * 0.4 - 0.2;
         this.angle = Math.random() * Math.PI * 2;
-        this.spin = (Math.random() * 0.02 - 0.01) * 2;
-        this.opacity = Math.random() * 0.5 + 0.4;
-        this.swingSpeed = Math.random() * 0.02 + 0.005;
-        this.swingRange = Math.random() * 1.5 + 0.5;
+        this.spin = (Math.random() * 0.015 - 0.0075) * 2;
+        this.opacity = Math.random() * 0.4 + 0.45;
+        this.swingSpeed = Math.random() * 0.015 + 0.005;
+        this.swingRange = Math.random() * 1.2 + 0.4;
         this.swingStep = Math.random() * 100;
         
-        // Pick custom colors based on particle type
         const typeColors = colors[this.type];
         this.color = typeColors[Math.floor(Math.random() * typeColors.length)];
       }
@@ -54,7 +53,7 @@ const FallingRoses = () => {
         this.x += this.speedX + Math.sin(this.swingStep) * this.swingRange;
         this.angle += this.spin;
 
-        if (this.y > canvas.height + 20 || this.x < -20 || this.x > canvas.width + 20) {
+        if (this.y > canvas.height + 30 || this.x < -30 || this.x > canvas.width + 30) {
           this.reset(false);
         }
       }
@@ -65,22 +64,46 @@ const FallingRoses = () => {
         ctx.translate(this.x, this.y);
         ctx.rotate(this.angle);
 
-        if (this.type === 'rose') {
-          // Draw Rose Petal (beautiful droplet/organic shape)
+        if (this.type === 'bow') {
+          // Draw a beautiful custom red satin ribbon bow
           ctx.fillStyle = this.color;
+          
+          // Left loop
           ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.bezierCurveTo(-this.size/2, -this.size/2, -this.size, this.size/3, 0, this.size);
-          ctx.bezierCurveTo(this.size, this.size/3, this.size/2, -this.size/2, 0, 0);
+          ctx.ellipse(-this.size * 0.4, -this.size * 0.1, this.size * 0.4, this.size * 0.26, -Math.PI / 6, 0, Math.PI * 2);
           ctx.fill();
           
-          // Accent lines in petal
-          ctx.strokeStyle = 'rgba(255,255,255,0.25)';
-          ctx.lineWidth = 1;
+          // Right loop
           ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.quadraticCurveTo(-this.size/4, this.size/3, 0, this.size * 0.8);
-          ctx.stroke();
+          ctx.ellipse(this.size * 0.4, -this.size * 0.1, this.size * 0.4, this.size * 0.26, Math.PI / 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Left tail
+          ctx.beginPath();
+          ctx.moveTo(-this.size * 0.1, this.size * 0.15);
+          ctx.quadraticCurveTo(-this.size * 0.4, this.size * 0.5, -this.size * 0.35, this.size * 0.85);
+          ctx.lineTo(-this.size * 0.15, this.size * 0.85);
+          ctx.quadraticCurveTo(-this.size * 0.2, this.size * 0.5, 0, this.size * 0.2);
+          ctx.fill();
+
+          // Right tail
+          ctx.beginPath();
+          ctx.moveTo(this.size * 0.1, this.size * 0.15);
+          ctx.quadraticCurveTo(this.size * 0.4, this.size * 0.5, this.size * 0.35, this.size * 0.85);
+          ctx.lineTo(this.size * 0.15, this.size * 0.85);
+          ctx.quadraticCurveTo(this.size * 0.2, this.size * 0.5, 0, this.size * 0.2);
+          ctx.fill();
+
+          // Center knot (glowing circular center)
+          ctx.fillStyle = '#FFFDF9'; // Soft cream gold knot highlights
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size * 0.15, 0, Math.PI * 2);
+          ctx.fill();
+          
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size * 0.12, 0, Math.PI * 2);
+          ctx.fill();
 
         } else if (this.type === 'heart') {
           // Draw Heart Shape
@@ -92,7 +115,7 @@ const FallingRoses = () => {
           ctx.fill();
 
         } else if (this.type === 'sparkle') {
-          // Draw 4-point magical Shrek/Fiona green star
+          // Draw 4-point magical Shrek/Fiona green & gold stars
           ctx.fillStyle = this.color;
           ctx.beginPath();
           for (let i = 0; i < 4; i++) {
@@ -102,23 +125,21 @@ const FallingRoses = () => {
           }
           ctx.fill();
 
-          // Add a soft glow behind green sparkles
           ctx.shadowColor = this.color;
-          ctx.shadowBlur = 10;
+          ctx.shadowBlur = 4;
         }
 
         ctx.restore();
       }
     }
 
-    // Initialize particles: more roses and sparkles for a dreamy forest princess look
     const initParticles = () => {
       particles = [];
-      const numRoses = 35;
-      const numSparkles = 40;
+      const numBows = 25;
+      const numSparkles = 35;
       const numHearts = 15;
 
-      for (let i = 0; i < numRoses; i++) particles.push(new Particle('rose'));
+      for (let i = 0; i < numBows; i++) particles.push(new Particle('bow'));
       for (let i = 0; i < numSparkles; i++) particles.push(new Particle('sparkle'));
       for (let i = 0; i < numHearts; i++) particles.push(new Particle('heart'));
     };
@@ -148,7 +169,7 @@ const FallingRoses = () => {
     <canvas
       ref={canvasRef}
       className="fixed inset-0 pointer-events-none z-10"
-      style={{ mixBlendMode: 'screen' }}
+      style={{ mixBlendMode: 'multiply' }} /* Blend beautifully over beige background */
     />
   );
 };
